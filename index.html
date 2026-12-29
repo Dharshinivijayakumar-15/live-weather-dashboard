@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A live weather dashboard with current conditions and a five-day forecast.">
+  <title>Skylight — Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">☼</span> skylight<span>.</span></a>
+      <span class="live-label"><i></i> LIVE WEATHER</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE CLOSER TO THE SKY</p>
+        <h1>Feel the day.<br><em>Know the weather.</em></h1>
+        <p class="subtitle">Your daily forecast, beautifully in view.</p>
+      </div>
+      <div class="sun-art" aria-hidden="true"><div class="sun"></div><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="spark">✦</span></div>
+    </section>
+
+    <section class="search-section" aria-label="Search weather by city">
+      <form id="searchForm" class="search-form">
+        <span class="search-icon">⌕</span>
+        <label class="sr-only" for="cityInput">Enter a city</label>
+        <input id="cityInput" type="search" placeholder="Search a city, e.g. Chennai" value="Chennai" autocomplete="off" required>
+        <button id="searchButton" type="submit">Search <span>↗</span></button>
+      </form>
+      <p class="message" id="message" role="status">Loading weather...</p>
+    </section>
+
+    <section class="current-card" id="currentCard" aria-live="polite">
+      <div class="current-main">
+        <div>
+          <p class="section-kicker">CURRENT WEATHER</p>
+          <h2 id="cityName">Chennai, India</h2>
+          <p class="updated" id="updatedAt">Getting the latest update…</p>
+          <div class="temperature"><strong id="temperature">--°</strong><span id="condition">Loading conditions</span></div>
+        </div>
+        <div class="weather-art" id="weatherIcon" aria-hidden="true">☀</div>
+      </div>
+      <div class="details">
+        <div class="detail"><span class="detail-icon">💧</span><div><small>HUMIDITY</small><strong id="humidity">--%</strong></div></div>
+        <div class="detail"><span class="detail-icon">↗</span><div><small>WIND SPEED</small><strong id="wind">-- km/h</strong></div></div>
+        <div class="detail"><span class="detail-icon">🌡</span><div><small>FEELS LIKE</small><strong id="feelsLike">--°C</strong></div></div>
+      </div>
+    </section>
+
+    <section class="forecast-section">
+      <div class="section-heading"><div><p class="section-kicker">PLAN AHEAD</p><h2>Next five days</h2></div><span class="forecast-note">A look at what's coming</span></div>
+      <div class="forecast-grid" id="forecastGrid">
+        <div class="forecast-placeholder">Your forecast will appear here.</div>
+      </div>
+    </section>
+
+    <footer><span>Weather data provided by Open-Meteo</span><span>SKYLIGHT © 2026</span></footer>
+  </main>
+</body>
+</html>
